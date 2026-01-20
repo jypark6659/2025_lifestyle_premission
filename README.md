@@ -57,14 +57,14 @@ Enter System Prompt (default: You are a helpful assistant. You must answer in Ko
 4. 응답에 Usage 포함 시 출력한다.
     ```python
     # Usage tracking
-            usage = response.usage
-            if usage:
-                logger.info(f"Usage - Prompt: {usage.prompt_tokens}, Completion: {usage.completion_tokens}, Total: {usage.total_tokens}")
-            else:
-                # Fallback estimation if usage not provided
-                logger.info(f"Usage info not available. Response length: {len(response.choices[0].message.content)}")
+    usage = response.usage
+    if usage:
+        logger.info(f"Usage - Prompt: {usage.prompt_tokens}, Completion: {usage.completion_tokens}, Total: {usage.total_tokens}")
+    else:
+        # Fallback estimation if usage not provided
+        logger.info(f"Usage info not available. Response length: {len(response.choices[0].message.content)}")
 
-            return response.choices[0].message.content
+    return response.choices[0].message.content
     ```
 ***
 
