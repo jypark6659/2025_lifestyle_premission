@@ -13,6 +13,7 @@ colorama
 ```
 pip install -r requirements.txt
 ```
+`.env`에 사용하고자 하는 API 키를 저장하여 사용한다.
 
 ## 1.2. 실행법
 `src/chat_client.py` 파일을 터미널, 프롬프트 등으로 실행한다.
@@ -33,7 +34,7 @@ Enter System Prompt (default: You are a helpful assistant. You must answer in Ko
         def set_system_prompt(self, content: str):
             self.system_prompt = {"role": "system", "content": content}
     ```
-    ```
+    ```python
     # User
     manager.add_message("user", user_input)
     ```
@@ -45,7 +46,7 @@ Enter System Prompt (default: You are a helpful assistant. You must answer in Ko
     ```python
     DEFAULT_TIMEOUT = 30        # Seconds
     ```
-    ```
+    ```python
     @retry(
         stop=stop_after_attempt(3), # Initial + 2 retries
         wait=wait_fixed(2),
@@ -54,7 +55,7 @@ Enter System Prompt (default: You are a helpful assistant. You must answer in Ko
     )
     ```
 4. 응답에 Usage 포함 시 출력한다.
-    ```
+    ```python
     # Usage tracking
             usage = response.usage
             if usage:
@@ -94,7 +95,7 @@ cap = cv2.VideoCapture(0)
 
 ## 2.3. 구현 검증
 1. FaceMesh 랜드마크 좌표 출력
-    ```
+    ```python
     # 코 좌표 출력
     current_time = time.time()
     if current_time - last_print_time > 1.0: # 1초마다 출력
@@ -103,17 +104,17 @@ cap = cv2.VideoCapture(0)
         last_print_time = current_time
     ```
 2. 선글라스 필터 적용
-    ```
+    ```python
     drawing_spec = mp_drawing.DrawingSpec(thickness=1, circle_radius=1)
     # 랜드마크 좌표를 이용하여 선글라스를 그리는 함수
     def draw_sunglasses(image, face_landmarks)
     ```
 3. FPS 표시
-    ```
+    ```python
     curr_time = time.time()
     fps = 1 / (curr_time - prev_time) if prev_time != 0 else 0
     prev_time = curr_time
             
     cv2.putText(image, f'FPS: {int(fps)}', (20, 70), cv2.FONT_HERSHEY_PLAIN, 3, (0, 255, 0), 3)
     ```
-***2025 Life Style Premission(OCD)
+***
